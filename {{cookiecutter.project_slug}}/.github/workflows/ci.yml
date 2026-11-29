@@ -129,7 +129,7 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/php.json"
 
       - name: Static Analysis
-        run: XDEBUG_MODE=off tools/phpstan --ansi analyse --no-progress --error-format=github
+        run: XDEBUG_MODE=off tools/.phpstan/vendor/bin/phpstan --ansi analyse --no-progress --error-format=github
 
   unit-tests:
     name: Unit Tests (PHP ${{ matrix.php }}, ${{ matrix.dependencies }})
@@ -187,6 +187,21 @@ jobs:
           else
             composer update --no-interaction --no-progress --ansi
           fi
+
+      - name: Cache Phive tools
+        id: phive-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            tools/composer-normalize
+            tools/php-cs-fixer
+            tools/phpunit
+          key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
+
+      - name: Install Phive tools
+        if: steps.phive-cache.outputs.cache-hit != 'true'
+        run: composer tools:install
+
       - name: Setup Problem Matchers
         run: |
           echo "::add-matcher::${{ runner.tool_cache }}/php.json"
@@ -255,7 +270,7 @@ jobs:
           - id: rector
             name: Rector
             php: "8.5"
-            command: tools/rector --dry-run --ansi --no-progress-bar
+            command: tools/.rector/vendor/bin/rector --dry-run --ansi --no-progress-bar
           - id: php-cs-fixer
             name: PHP CS Fixer
             php: "8.5"
@@ -309,6 +324,21 @@ jobs:
         if: ${{ matrix.id == 'rector' }}
         run: composer --working-dir=tools/.rector install --no-interaction --no-progress --ansi
 
+      - name: Cache Phive tools
+        if: ${{ matrix.id != 'rector' }}
+        id: phive-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            tools/composer-normalize
+            tools/php-cs-fixer
+            tools/phpunit
+          key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
+
+      - name: Install Phive tools
+        if: ${{ matrix.id != 'rector' && steps.phive-cache.outputs.cache-hit != 'true' }}
+        run: composer tools:install
+
       - name: Run ${{ matrix.name }}
         run: ${{ matrix.command }}
 
@@ -355,6 +385,21 @@ jobs:
 
       - name: Install dependencies with Composer
         run: composer update --no-interaction --no-progress --ansi
+
+      - name: Cache Phive tools
+        id: phive-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            tools/composer-normalize
+            tools/php-cs-fixer
+            tools/phpunit
+          key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
+
+      - name: Install Phive tools
+        if: steps.phive-cache.outputs.cache-hit != 'true'
+        run: composer tools:install
+
       - name: Cache PHPUnit static analysis cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
