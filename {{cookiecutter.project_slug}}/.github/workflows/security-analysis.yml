@@ -26,7 +26,7 @@ concurrency:
 jobs:
   actionlint:
     name: Run actionlint
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
@@ -43,7 +43,7 @@ jobs:
 
   zizmor:
     name: Run zizmor
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     permissions:
       actions: read # read workflow artifacts/results for analysis
       contents: read # read repo content for workflow scan
