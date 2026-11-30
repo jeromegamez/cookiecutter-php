@@ -24,21 +24,24 @@ Generate a new PHP project:
 $ cookiecutter gh:jeromegamez/cookiecutter-php
 ```
 
-## Manual template checks
+## Template checks
 
-Use `ant` to generate test projects locally (non-interactive):
+Use [Task] (`brew install go-task`) to generate and verify test projects locally (non-interactive):
 
 ```shell
-$ ant -f build.xml generate-test-project
-$ ant -f build.xml generate-test-project-fixture
+$ task generate          # tests/generated/cookiecutter-php-test (defaults + live test repo slug)
+$ task generate:fixture  # tests/generated/example-tools-library (explicit fixture values)
+$ task test              # generate both test projects and run composer checks
+$ task clean             # remove tests/generated
 ```
 
-Generated output:
+To verify generated GitHub Actions workflows end-to-end against `jeromegamez/cookiecutter-php-test` (requires `gh`):
 
-* `tests/generated/my-library` (from `generate-test-project`, using defaults from `cookiecutter.json`)
-* `tests/generated/example-tools-library` (from `generate-test-project-fixture`, using explicit fixture values)
+```shell
+$ task push:live
+```
 
-Each target cleans `tests/generated` before generating output.
+This generates `tests/generated/cookiecutter-php-test`, force-pushes `main` to `jeromegamez/cookiecutter-php-test`, and dispatches `ci.yml`, `docs.yml`, and `security-analysis.yml` via `workflow_dispatch`.
 
 ## Demo
 
@@ -72,3 +75,4 @@ You can find more information at https://cookiecutter.readthedocs.io/en/latest/a
 [PHP CS Fixer]: https://cs.symfony.com/
 [Roave BC Check]: https://github.com/Roave/BackwardCompatibilityCheck
 [Composer Normalize]: https://github.com/ergebnis/composer-normalize
+[Task]: https://taskfile.dev/

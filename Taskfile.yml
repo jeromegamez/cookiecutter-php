@@ -1,0 +1,104 @@
+version: "3"
+
+vars:
+  OUTPUT_DIR: tests/generated
+  DEFAULT_PROJECT_NAME: Cookiecutter PHP Test
+  DEFAULT_PROJECT_SLUG: cookiecutter-php-test
+  FIXTURE_PROJECT_NAME: Example Tools Library
+  FIXTURE_PROJECT_SLUG: example-tools-library
+  LIVE_REPO: jeromegamez/cookiecutter-php-test
+  LIVE_REMOTE: git@github.com:jeromegamez/cookiecutter-php-test.git
+
+tasks:
+  default:
+    desc: List available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  clean:
+    desc: Remove generated test projects
+    cmds:
+      - rm -rf "{{.OUTPUT_DIR}}"
+
+  generate:
+    desc: Generate a test project matching jeromegamez/cookiecutter-php-test
+    preconditions:
+      - sh: command -v cookiecutter
+        msg: "cookiecutter is not installed. See README.md for installation instructions."
+    cmds:
+      - rm -rf "{{.OUTPUT_DIR}}/{{.DEFAULT_PROJECT_SLUG}}"
+      - mkdir -p "{{.OUTPUT_DIR}}"
+      - >-
+        cookiecutter . --no-input --default-config --overwrite-if-exists --output-dir "{{.OUTPUT_DIR}}"
+        project_name="{{.DEFAULT_PROJECT_NAME}}"
+
+  generate:fixture:
+    desc: Generate a test project with explicit fixture values
+    preconditions:
+      - sh: command -v cookiecutter
+        msg: "cookiecutter is not installed. See README.md for installation instructions."
+    cmds:
+      - rm -rf "{{.OUTPUT_DIR}}/{{.FIXTURE_PROJECT_SLUG}}"
+      - mkdir -p "{{.OUTPUT_DIR}}"
+      - >-
+        cookiecutter . --no-input --default-config --overwrite-if-exists --output-dir "{{.OUTPUT_DIR}}"
+        full_name="Example Maintainer"
+        email="maintainer@example.com"
+        github_username="example-maintainer"
+        github_repository_owner="example-org"
+        project_name="{{.FIXTURE_PROJECT_NAME}}"
+        project_slug="{{.FIXTURE_PROJECT_SLUG}}"
+        project_type="library"
+        project_short_description="A generated project used for template checks"
+        composer_package_name="example-org/{{.FIXTURE_PROJECT_SLUG}}"
+        psr4_namespace='ExampleOrg\ExampleToolsLibrary'
+
+  test:
+    desc: Generate default and fixture projects and run Composer checks
+    cmds:
+      - task: test:default
+      - task: test:fixture
+
+  test:default:
+    desc: Generate and verify the default test project
+    cmds:
+      - task: generate
+      - task: verify
+        vars:
+          PROJECT_DIR: "{{.OUTPUT_DIR}}/{{.DEFAULT_PROJECT_SLUG}}"
+
+  test:fixture:
+    desc: Generate and verify the fixture test project
+    cmds:
+      - task: generate:fixture
+      - task: verify
+        vars:
+          PROJECT_DIR: "{{.OUTPUT_DIR}}/{{.FIXTURE_PROJECT_SLUG}}"
+
+  verify:
+    internal: true
+    dir: "{{.PROJECT_DIR}}"
+    cmds:
+      - composer validate --strict
+      - composer test:all
+
+  push:live:
+    desc: Force-push generated project to jeromegamez/cookiecutter-php-test and dispatch workflows
+    prompt: Force-push to {{.LIVE_REPO}} (main) and trigger GitHub Actions workflows?
+    preconditions:
+      - sh: command -v gh
+        msg: "GitHub CLI (gh) is not installed."
+      - sh: gh auth status >/dev/null 2>&1
+        msg: "GitHub CLI is not authenticated. Run 'gh auth login'."
+    cmds:
+      - task: generate
+      - |
+        cd "{{.OUTPUT_DIR}}/{{.DEFAULT_PROJECT_SLUG}}"
+        git branch -M main
+        git remote add origin "{{.LIVE_REMOTE}}"
+        git push --force --set-upstream origin main
+      - |
+        for workflow in ci.yml docs.yml security-analysis.yml; do
+          gh workflow run "$workflow" --repo "{{.LIVE_REPO}}" --ref main
+        done
