@@ -18,4 +18,4 @@ composer require {{ cookiecutter.composer_package_name }}
 
 ## Contributing
 
-For local development, tooling, and CI details, see [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
+For local development, tooling, and CI details, see [CONTRIBUTING.md](CONTRIBUTING.md).

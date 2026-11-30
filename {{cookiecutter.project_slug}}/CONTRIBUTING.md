@@ -14,7 +14,7 @@ Please note that this project is released with a [Contributor Code of Conduct](C
 
 ## License of Contributions
 
-When you submit code changes, your submissions are understood to be under the same [MIT License](../LICENSE) that covers this project.
+When you submit code changes, your submissions are understood to be under the same [MIT License](LICENSE) that covers this project.
 
 ## Workflow for Pull Requests
 
