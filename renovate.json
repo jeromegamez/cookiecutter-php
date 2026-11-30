@@ -1,4 +1,4 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["local>beste/renovate-config:default.json"]
+    "extends": ["github>beste/renovate-config:lang-php"]
 }
