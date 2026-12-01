@@ -200,6 +200,8 @@ jobs:
 
       - name: Install Phive tools
         if: steps.phive-cache.outputs.cache-hit != 'true'
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: composer tools:install
 
       - name: Setup Problem Matchers
@@ -337,6 +339,8 @@ jobs:
 
       - name: Install Phive tools
         if: ${{ matrix.id != 'rector' && steps.phive-cache.outputs.cache-hit != 'true' }}
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: composer tools:install
 
       - name: Run ${{ matrix.name }}
@@ -398,6 +402,8 @@ jobs:
 
       - name: Install Phive tools
         if: steps.phive-cache.outputs.cache-hit != 'true'
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: composer tools:install
 
       - name: Cache PHPUnit static analysis cache

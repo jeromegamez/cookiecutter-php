@@ -75,5 +75,6 @@ jobs:
 
       - name: Generate and verify template
         env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
           TASK_NAME: ${{ matrix.task }}
         run: task "$TASK_NAME"
