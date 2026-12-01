@@ -7,7 +7,7 @@
 [![Packagist PHP Version Support](https://img.shields.io/packagist/php-v/{{ cookiecutter.composer_package_name }})](https://packagist.org/packages/{{ cookiecutter.composer_package_name }})
 [![Monthly Downloads](https://img.shields.io/packagist/dm/{{ cookiecutter.composer_package_name }}.svg)](https://packagist.org/packages/{{ cookiecutter.composer_package_name }}/stats)
 [![Total Downloads](https://img.shields.io/packagist/dt/{{ cookiecutter.composer_package_name }}.svg)](https://packagist.org/packages/{{ cookiecutter.composer_package_name }}/stats)
-[![CI](https://github.com/{{ cookiecutter.composer_package_name }}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{ cookiecutter.composer_package_name }}/actions/workflows/ci.yml)
+[![CI](https://github.com/{{ cookiecutter.github_repository_owner }}/{{ cookiecutter.project_slug }}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{ cookiecutter.github_repository_owner }}/{{ cookiecutter.project_slug }}/actions/workflows/ci.yml)
 -->
 
 ## Installation

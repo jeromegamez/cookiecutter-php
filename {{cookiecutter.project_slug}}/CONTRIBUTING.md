@@ -4,9 +4,9 @@
 
 We look forward to your contributions. You can help by:
 
-- [Reporting a bug](https://github.com/{{ cookiecutter.composer_package_name }}/issues/new/choose)
-- [Proposing an enhancement](https://github.com/{{ cookiecutter.composer_package_name }}/issues/new/choose)
-- [Opening a pull request](https://github.com/{{ cookiecutter.composer_package_name }}/pulls)
+- [Reporting a bug](https://github.com/{{ cookiecutter.github_repository_owner }}/{{ cookiecutter.project_slug }}/issues/new/choose)
+- [Proposing an enhancement](https://github.com/{{ cookiecutter.github_repository_owner }}/{{ cookiecutter.project_slug }}/issues/new/choose)
+- [Opening a pull request](https://github.com/{{ cookiecutter.github_repository_owner }}/{{ cookiecutter.project_slug }}/pulls)
 
 ## Code of Conduct
 
@@ -91,13 +91,7 @@ In PhpStorm, configure Test Frameworks and quality tools with project-relative p
 
 ## CI Coverage and Codecov
 
-The `code-coverage` job in `.github/workflows/ci.yml`:
-
-- Caches PHPUnit static-analysis cache
-- Warms the coverage cache
-- Collects `build/test-results.xml` and `build/code-coverage.xml`
-
-Optional Codecov upload steps are included in `.github/workflows/ci.yml` but commented out.
+Optional Codecov upload steps are commented out in `.github/workflows/ci.yml`.
 To enable Codecov:
 
 1. Uncomment the two `Upload ... to Codecov.io` steps in `.github/workflows/ci.yml`.
