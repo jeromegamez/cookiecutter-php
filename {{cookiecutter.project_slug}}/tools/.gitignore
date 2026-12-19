@@ -1,5 +1,6 @@
 /.phpunit.result.cache
 /composer-normalize
+/composer-unused
 /php-cs-fixer
 /phpstan
 /phpunit

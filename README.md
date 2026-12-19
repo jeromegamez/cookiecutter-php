@@ -5,7 +5,7 @@
 ## Features
 
 * Automated [Composer] Setup
-* Testing and linting setup with [PHPStan], [PHPUnit], [Rector], [PHP CS Fixer], [Roave BC Check], and [Composer Normalize] (`composer test:all`)
+* Testing and linting setup with [PHPStan], [PHPUnit], [Rector], [PHP CS Fixer], [Roave BC Check], [Composer Normalize], and [composer-unused] (`composer test:all`)
 * Ready-to-go GitHub Actions
 
 ## Quickstart
@@ -74,5 +74,6 @@ You can find more information at https://cookiecutter.readthedocs.io/en/latest/a
 [Rector]: https://getrector.com/
 [PHP CS Fixer]: https://cs.symfony.com/
 [Roave BC Check]: https://github.com/Roave/BackwardCompatibilityCheck
+[composer-unused]: https://github.com/composer-unused/composer-unused
 [Composer Normalize]: https://github.com/ergebnis/composer-normalize
 [Task]: https://taskfile.dev/

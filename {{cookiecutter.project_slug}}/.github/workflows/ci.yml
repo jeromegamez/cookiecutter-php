@@ -194,6 +194,7 @@ jobs:
         with:
           path: |
             tools/composer-normalize
+            tools/composer-unused
             tools/php-cs-fixer
             tools/phpunit
           key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
@@ -281,6 +282,10 @@ jobs:
             name: Composer Normalize
             php: "8.5"
             command: tools/composer-normalize --ansi --dry-run --diff
+          - id: composer-unused
+            name: Composer Unused
+            php: "8.5"
+            command: tools/composer-unused --no-progress --excludePackage=php
 
     steps:
       - name: Checkout code
@@ -297,14 +302,14 @@ jobs:
           tools: composer
 
       - name: Get Composer cache directory
-        if: ${{ matrix.id == 'rector' }}
+        if: ${{ matrix.id == 'rector' || matrix.id == 'composer-unused' }}
         id: composer-cache
         shell: bash
         run: |
           echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer cache directory
-        if: ${{ matrix.id == 'rector' }}
+        if: ${{ matrix.id == 'rector' || matrix.id == 'composer-unused' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
@@ -312,7 +317,7 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Install dependencies with Composer
-        if: ${{ matrix.id == 'rector' }}
+        if: ${{ matrix.id == 'rector' || matrix.id == 'composer-unused' }}
         run: composer update --no-interaction --no-progress --ansi
 
       - name: Cache Rector dependencies
@@ -333,6 +338,7 @@ jobs:
         with:
           path: |
             tools/composer-normalize
+            tools/composer-unused
             tools/php-cs-fixer
             tools/phpunit
           key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
@@ -396,6 +402,7 @@ jobs:
         with:
           path: |
             tools/composer-normalize
+            tools/composer-unused
             tools/php-cs-fixer
             tools/phpunit
           key: ${{ runner.os }}-phive-tools-${{ hashFiles('.phive/phars.xml') }}
